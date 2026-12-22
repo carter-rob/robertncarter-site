@@ -1202,6 +1202,52 @@ form.su-form{background:none!important;border:0!important;padding:0!important;di
 #hosts .hosts-dl{margin:1.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 #hosts #hosts-status{font-size:.95rem}
 </style>
+<style id="layout">
+/* ===== Stage Violet: cinematic poster layout ===== */
+.hero{padding-top:0}
+.hero-grid{display:grid!important;grid-template-columns:1fr!important;min-height:min(100vh,900px)!important;position:relative;align-items:end}
+.hero-portrait{grid-area:1/1;justify-self:center;align-self:end;margin:0;width:min(100%,640px);z-index:0}
+.hero-portrait img{max-width:none!important;width:100%;height:auto;max-height:min(96vh,900px);object-fit:contain;object-position:50% 100%}
+.hero-mark{right:auto!important;left:50%;top:6%!important;transform:translateX(-50%);width:min(90%,760px)!important;opacity:.08!important}
+.hero-grid>div:first-child{grid-area:1/1;z-index:2;align-self:end;text-align:center;padding:0 0 clamp(2rem,5vw,3.5rem)!important;background:linear-gradient(to top,rgba(13,11,20,.96) 0%,rgba(13,11,20,.85) 55%,rgba(13,11,20,0) 100%);margin:0 calc(50% - 50vw);padding-top:clamp(4rem,9vw,7rem)!important}
+.hero-grid>div:first-child>*{margin-left:auto;margin-right:auto}
+.hero-title{font-size:clamp(40px,7.4vw,118px)!important;line-height:1.02!important;text-align:center;white-space:normal}
+.hero-line-mask{display:inline-block;margin:0 .12em}
+.hero-role{margin-top:1.2rem!important}
+.hero-positioning{max-width:40rem}
+.hero-actions{justify-content:center}
+/* About: mirrored, on a sand band */
+#about{background:#E7DDC9}
+#about .about-grid>div:first-child{order:2}
+.statement-band{padding:clamp(4rem,9vw,7rem) 0}
+.statement-band p{font-size:clamp(1.9rem,4.4vw,3.2rem)!important;max-width:46rem}
+/* Focus: wide rows */
+.focus-grid{display:block!important;border-top:1px solid rgba(46,35,88,.35)}
+.focus-col{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:1rem 3rem;align-items:baseline;border:0!important;border-bottom:1px solid rgba(46,35,88,.35)!important;padding:1.7rem 0!important}
+.focus-col h3{margin:0!important}
+.focus-col p{margin:0!important;max-width:36rem}
+/* Teaching: video leads, full width */
+#teaching{padding-top:0}
+.teaching-panel{display:flex!important;flex-direction:column-reverse;gap:1.75rem!important;padding:clamp(1.5rem,3.5vw,3rem)!important}
+.teaching-panel .video-slot{width:100%;max-width:none;aspect-ratio:16/9}
+.teaching-panel>div{display:grid;grid-template-columns:1fr auto;gap:.5rem 2rem;align-items:center}
+.teaching-panel>div .section-heading{grid-column:1/-1}
+.teaching-panel .series-box{grid-column:1}
+.teaching-panel .btn{grid-column:2;grid-row:3}
+/* Path: wide year-and-detail rows, no vertical line */
+.path-list{border-left:0!important;margin-left:0!important;max-width:none!important}
+.path-item{display:grid!important;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:.4rem 3rem;padding:1.6rem 0!important;border-top:1px solid rgba(46,35,88,.3)!important}
+.path-item::before{display:none!important}
+.path-year{margin:0!important;color:var(--deep-violet)}
+@media(max-width:960px){
+.hero-portrait{width:min(100%,460px)}
+.hero-grid>div:first-child{padding-top:clamp(4rem,20vw,8rem)!important}
+#about .about-grid>div:first-child{order:0}
+.focus-col,.path-item{grid-template-columns:1fr;gap:.3rem}
+.teaching-panel>div{display:block}
+}
+@media(prefers-reduced-motion:reduce){}
+</style>
 <style>#setup,#before-you-go-live{display:none!important}</style>
 <meta name="robots" content="noindex, nofollow">
 </head>

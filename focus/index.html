@@ -218,6 +218,51 @@ form.su-form{background:none!important;border:0!important;padding:0!important;di
 #hosts .hosts-dl{margin:1.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 #hosts #hosts-status{font-size:.95rem}
 </style>
+<style id="layout">
+/* ===== Focus: start-here strip, short sections, side menu ===== */
+.more{display:none}
+.start{background:var(--cream);padding:clamp(1.75rem,4vw,2.75rem) 0 clamp(2rem,4vw,3rem)}
+.start h2{font-size:1.35rem;margin-bottom:1rem}
+.start-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.start-btn{display:block;height:100%;box-sizing:border-box;text-decoration:none;background:var(--navy);color:#fff;padding:1.4rem 1.5rem;border:3px solid var(--navy)}
+.start-btn strong{display:block;font-family:var(--head);font-weight:600;font-size:1.3rem;line-height:1.25;margin-bottom:.35rem;color:#fff}
+.start-btn span{color:#DCE3F2;font-size:1.02rem;line-height:1.5}
+.start-grid li:nth-child(2) .start-btn{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.start-grid li:nth-child(2) .start-btn strong{color:var(--ink)}.start-grid li:nth-child(2) .start-btn span{color:#3A3115}
+.start-grid li:nth-child(3) .start-btn{background:#fff;color:var(--navy)}
+.start-grid li:nth-child(3) .start-btn strong{color:var(--navy)}.start-grid li:nth-child(3) .start-btn span{color:var(--mute)}
+.start-btn:hover{outline:3px solid var(--amber);outline-offset:3px;color:inherit}
+/* compact hero */
+.hero .wrap{min-height:0!important;align-items:center!important}
+.hero{padding-bottom:0}
+.hero-copy{padding-bottom:clamp(2rem,4vw,3rem)!important}
+.hero h1{font-size:clamp(38px,5.6vw,72px)!important}
+.hero-photo{flex:0 1 300px!important;align-self:flex-end!important}
+.hero-photo img{max-width:300px!important}
+/* short sections, narrower column */
+main>section:not(.hero):not(.teach):not(.signup){padding:clamp(2.25rem,4.5vw,3.5rem) 0}
+.wrap{max-width:900px}
+h2.big,section h2{position:relative;padding-bottom:.7rem}
+section:not(.teach):not(.signup) h2::after{content:"";display:block;width:56px;height:4px;background:var(--amber);margin-top:.6rem}
+.path{max-width:none!important}
+@media(min-width:1100px){
+.more{display:list-item}
+.bar{top:0!important;bottom:0;left:0;right:auto!important;width:248px;height:auto!important;align-items:flex-start;border-bottom:0!important;border-right:1px solid rgba(255,255,255,.12);padding:1.5rem 1.25rem;box-sizing:border-box;overflow-y:auto}
+.bar .wrap{flex-direction:column;align-items:flex-start!important;gap:2rem!important;padding:0!important;max-width:none}
+.bar nav{width:100%}
+.bar .links{display:flex!important;flex-direction:column;align-items:stretch;gap:.2rem!important;margin:0;padding:0;list-style:none}
+.bar .links li{display:block}
+.bar .links a{display:block;padding:.65rem .8rem;font-size:1.02rem}
+.bar .links a:not(.btn):hover{background:rgba(255,255,255,.08);text-decoration:none}
+.bar .links .btn{margin-top:.8rem;text-align:center}
+#prog{left:248px}
+body{padding-left:248px}
+.skip{left:260px}
+.hero{padding-top:clamp(2rem,4vw,3rem)!important}
+.wrap{max-width:940px}
+}
+@media(min-width:760px){.about{flex-wrap:nowrap!important;align-items:flex-start!important}.about-photo{flex:0 0 260px!important}.about-copy{flex:1 1 auto!important}}
+</style>
 <style>#setup,#before-you-go-live{display:none!important}</style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -231,7 +276,7 @@ form.su-form{background:none!important;border:0!important;padding:0!important;di
       <span>Robert N. Carter</span>
     </a>
     <nav aria-label="Primary"><ul class="links">
-      <li><a href="#about">About</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#connect">Connect</a></li><li><a href="#invite" class="btn btn--main">Book a talk</a></li>
+      <li><a href="#about">About</a></li><li><a href="#teaching">Teaching</a></li><li class="more"><a href="#path">Path</a></li><li class="more"><a href="#hosts">For event hosts</a></li><li><a href="#connect">Connect</a></li><li class="more"><a href="#subscribe">Email list</a></li><li><a href="#invite" class="btn btn--main">Book a talk</a></li>
     </ul></nav>
   </div>
 </header>
@@ -251,6 +296,17 @@ form.su-form{background:none!important;border:0!important;padding:0!important;di
       </div>
     </div>
   </section>
+
+  <nav class="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <h2 id="start-h">Start here</h2>
+      <ul class="start-grid">
+        <li><a class="start-btn" href="#teaching"><strong>Watch the teaching</strong><span>New videos every week</span></a></li>
+        <li><a class="start-btn" href="#subscribe"><strong>Join the email list</strong><span>Sermons and updates by email</span></a></li>
+        <li><a class="start-btn" href="#invite"><strong>Book a talk</strong><span>Invite Dr. Carter to speak</span></a></li>
+      </ul>
+    </div>
+  </nav>
 
   <div class="strip" role="region" aria-label="Credentials">
     <div class="wrap"><ul>
